@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Addiction & The 24-Hour Day</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>How Social Media Eats Your Day</h1>
+    <p class="subtitle">
+      An interactive visualization exploring how rising social media
+      addiction reshapes a typical 24-hour day.
+    </p>
+  </header>
+
+  <main>
+    <!-- STORY SECTION 1: BASELINE -->
+    <section class="story">
+      <h2>1. A Balanced Baseline</h2>
+      <p>
+        At low social-media usage, the average day is roughly balanced
+        between sleep, work or school, and free time. Social media
+        occupies only a small slice of the clock.
+      </p>
+    </section>
+
+    <!-- INTERACTION CONTROLS -->
+    <section class="controls">
+      <label for="addictionSlider">
+        Addiction Score:
+        <span id="addictionValue">0</span> / 10
+      </label>
+      <input
+        type="range"
+        id="addictionSlider"
+        min="0"
+        max="10"
+        step="1"
+        value="0"
+      />
+      <p class="hint">
+        Drag the slider to increase the addiction score and watch the
+        day change.
+      </p>
+    </section>
+
+    <!-- VISUALIZATION ROW -->
+    <div class="viz-row">
+      <div class="viz-container">
+        <h3>24-Hour Daily Routine</h3>
+        <svg id="clockChart" width="460" height="460"></svg>
+      </div>
+      <div class="viz-container">
+        <h3>Hours per Activity</h3>
+        <svg id="barChart" width="420" height="360"></svg>
+      </div>
+    </div>
+
+    <!-- STORY SECTION 2: INTERACTION -->
+    <section class="story">
+      <h2>2. The Pull of the Feed</h2>
+      <p id="dynamicNarrative">
+        As addiction rises, social media expands and claims more of the
+        day. Notice how the red segment grows while other activities
+        shrink.
+      </p>
+    </section>
+
+    <!-- STORY SECTION 3: CONSEQUENCES -->
+    <section class="story">
+      <h2>3. The Hidden Cost</h2>
+      <p id="consequenceText">
+        Sleep, productivity, and free time all suffer as social media
+        consumption grows. These trade-offs are often invisible in the
+        moment, but accumulate across days and weeks.
+      </p>
+    </section>
+
+    <!-- PRELIMINARY INSIGHT -->
+    <section class="story insight">
+      <h2>Preliminary Insight</h2>
+      <p>
+        This visualization makes the trade-off between social-media
+        time and essential daily activities visible. Rather than asking
+        the viewer to imagine the cost of an extra hour of scrolling,
+        the clock literally shows that hour being taken away from
+        sleep, productive time, or rest. The simplified day-budget
+        model is intended as a thinking tool for our final analysis,
+        not a statistical claim about any specific population.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        Built with D3.js for ECS 163. Data is a simplified, illustrative
+        model inspired by survey datasets on social media usage.
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
