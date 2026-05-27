@@ -33,6 +33,85 @@ addictive use, and its consequences. The narrative text and the
 2. **Bar chart** — secondary D3 visualization. Horizontal bars for
    each activity update with the slider so absolute hours are easy to
    compare.
+3. **Platform Impact Stargraph (radar chart)** — compares social media
+   platforms on six aggregated metrics. Tick 2–3 platforms to **overlay
+   their stars** (each gets its own color, shown in the checklist and a
+   side-by-side details table); shapes animate in and out with smooth
+   transitions. See the dedicated section below.
+
+## Platform Impact Stargraph
+
+A D3 radar/star chart that compares social media platforms using
+**real aggregated values** from the student survey dataset. Tick 2–3
+platforms in the checklist to overlay their stars and compare them at
+once — each platform keeps a consistent color across the chart, the
+checklist swatch, and the side-by-side details table. Each platform is
+grouped by the respondent's `Most_Used_Platform`, and its star shape
+shows six metrics:
+
+| Axis             | Source column                  | Meaning of a higher value |
+|------------------|--------------------------------|---------------------------|
+| Daily Usage      | `Avg_Daily_Usage_Hours`        | more time on social media |
+| Academic Impact  | `Affects_Academic_Performance` | more students report academics are affected (**% answering "Yes"**) |
+| Sleep Hours      | `Sleep_Hours_Per_Night`        | more sleep (generally healthier) |
+| Mental Health    | `Mental_Health_Score`          | better self-reported mental health |
+| Conflicts        | `Conflicts_Over_Social_Media`  | more conflicts over social media |
+| Addiction Score  | `Addicted_Score`               | higher self-reported addiction |
+
+Relationship status (`Relationship_Status`) is **categorical**
+(Single / In Relationship / Complicated), so it is **not averaged**.
+Instead the chart summarizes it as the **most common status** per
+platform, shown in the details panel.
+
+### Data files
+
+- **Raw data:** `data/raw/Students Social Media Addiction.csv`
+  (705 respondents; columns include `Most_Used_Platform`,
+  `Avg_Daily_Usage_Hours`, `Affects_Academic_Performance`,
+  `Sleep_Hours_Per_Night`, `Mental_Health_Score`, `Relationship_Status`,
+  `Conflicts_Over_Social_Media`, `Addicted_Score`).
+- **Processed data:** `data/processed/platform_stargraph.json`
+  (small, per-platform aggregates the radar chart loads at runtime).
+
+### Regenerate the processed data
+
+```bash
+python3 scripts/process_platform_stargraph.py
+```
+
+This reads the raw CSV, groups by platform, computes the averages and
+the "% Yes" academic-impact summary, finds the most common relationship
+status, min-max normalizes each metric across platforms, and writes
+`data/processed/platform_stargraph.json`. The script uses only the
+Python standard library (no pandas needed).
+
+### How the numbers are scaled (honesty note)
+
+- **Raw averages** are kept for every metric and shown in the details
+  panel and tooltips, so nothing is hidden.
+- The **radar shape** uses **min-max normalization across platform
+  averages**: `0` = the lowest-average platform for that metric in this
+  dataset, `1` = the highest-average platform. This makes differences
+  visible; it is a **relative** position, not an absolute score.
+- Axis directions are **never flipped**. A `higherMeans` note states
+  what a larger value represents on each axis. Higher **Sleep** and
+  **Mental Health** are generally healthier; higher **Daily Usage**,
+  **Academic Impact**, **Conflicts**, and **Addiction** are generally
+  more concerning.
+
+### Limitations / assumptions
+
+- These are **associations in this dataset**, not causation. A larger
+  star does **not** mean a platform *causes* worse sleep, mental health,
+  or academics — only that its users *reported* those averages.
+- **Academic Impact is derived**: the source column is a Yes/No field,
+  so we report the **percentage answering "Yes"** rather than an
+  academic score.
+- **Relationship status is categorical** and was **summarized by most
+  common status, not averaged.**
+- Several platforms have **small sample sizes** (e.g. YouTube n=10,
+  LINE/KakaoTalk/VKontakte n=12). The chart shows each platform's `n`
+  and warns when `n < 30`; treat thin-sample shapes as rough.
 
 ## Datasets / Data Note
 
@@ -50,8 +129,12 @@ the addiction score:
 | **Total**     | 24 h    | 24 h     |
 
 This processed model lets the interactive story work without loading
-raw survey CSVs at runtime. Integrating the raw datasets directly is
-listed as a known limitation below.
+raw survey CSVs at runtime.
+
+The **Platform Impact Stargraph** (added later) is different: it loads
+**real aggregated values** computed from
+`data/raw/Students Social Media Addiction.csv` via the preprocessing
+script. See the "Platform Impact Stargraph" section above for details.
 
 ## Installation
 
@@ -101,9 +184,16 @@ Then visit `http://localhost:8000` in your browser.
 
 ```
 ECS-163-Final-Code/
-├── index.html      # page layout, story sections, slider
-├── style.css       # styling
-├── script.js       # D3.js clock + bar chart + narrative logic
+├── index.html      # page layout, story sections, slider, stargraph section
+├── style.css       # styling (clock + bar + radar/stargraph)
+├── script.js       # D3.js clock + bar chart + narrative + radar stargraph
+├── scripts/
+│   └── process_platform_stargraph.py   # builds the stargraph JSON
+├── data/
+│   ├── raw/
+│   │   └── Students Social Media Addiction.csv   # raw survey dataset
+│   └── processed/
+│       └── platform_stargraph.json     # per-platform aggregates for D3
 └── README.md
 ```
 
@@ -112,8 +202,9 @@ ECS-163-Final-Code/
 - The hours-per-activity model is a **simplified linear model**, not a
   statistical fit. It is intended as a thinking tool for the proposal,
   not a population claim.
-- The full raw datasets from our proposal are **not yet ingested**;
-  the visualization uses the processed model described above.
+- The 24-hour clock uses the simplified model above. The **Platform
+  Impact Stargraph** does use the real survey dataset (see its section
+  for that chart's specific limitations and honesty notes).
 - Only one persona is modeled (an "average" day). Demographic
   breakdowns (age, region, platform mix) are out of scope for this
   MVP.

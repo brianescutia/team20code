@@ -144,3 +144,180 @@ footer {
   color: #777;
   padding: 16px 0;
 }
+
+/* ---------- Platform Impact Stargraph (radar chart) ---------- */
+.stargraph-controls {
+  text-align: center;
+  margin-bottom: 8px;
+  max-width: 460px;
+}
+
+.controls-label {
+  display: block;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.platform-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: center;
+}
+
+.platform-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.platform-item .swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.stargraph-legend {
+  max-width: 460px;
+  font-size: 0.8rem;
+  color: #666;
+  margin: 8px auto 0;
+}
+
+/* Radar chart elements */
+.radar-grid {
+  fill: none;
+  stroke: #ddd;
+}
+
+.radar-axis-line {
+  stroke: #ccc;
+  stroke-width: 1;
+}
+
+.radar-axis-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #2c3e50;
+}
+
+/* fill/stroke colors are set inline per platform so stars can overlap */
+.radar-area {
+  fill-opacity: 0.18;
+  stroke-width: 2;
+}
+
+.radar-vertex {
+  stroke: #fff;
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+
+/* Details panel */
+#starDetails {
+  min-width: 260px;
+  max-width: 320px;
+  text-align: left;
+}
+
+.details-hint {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.details-platform {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 2px;
+}
+
+.details-n {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0 0 10px;
+}
+
+.details-warning {
+  font-size: 0.8rem;
+  color: #c0392b;
+  background: #fdecea;
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin: 0 0 10px;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.details-table td {
+  padding: 4px 2px;
+  border-bottom: 1px solid #eee;
+}
+
+.details-table td.metric-name {
+  color: #444;
+}
+
+.details-table td.metric-value {
+  text-align: right;
+  font-weight: 600;
+  color: #2c3e50;
+  white-space: nowrap;
+}
+
+.details-table th {
+  font-size: 0.8rem;
+  text-align: right;
+  padding: 4px 2px;
+  border-bottom: 2px solid #ddd;
+  white-space: nowrap;
+}
+
+.details-table th.platform-head {
+  font-weight: 700;
+}
+
+.details-table th .swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+
+.details-rel {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #2c3e50;
+}
+
+.details-rel strong {
+  color: #4a6fa5;
+}
+
+/* Shared tooltip for radar vertices */
+.radar-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(44, 62, 80, 0.95);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 6px 9px;
+  border-radius: 4px;
+  line-height: 1.35;
+  max-width: 220px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
