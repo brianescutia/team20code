@@ -93,10 +93,68 @@
       </p>
     </section>
 
+    <!-- ============================================================= -->
+    <!-- SECTION: PLATFORM IMPACT STARGRAPH (added by Brian)           -->
+    <!-- A D3 radar/star chart comparing platforms on aggregated       -->
+    <!-- survey values. Independent of the clock viz above.            -->
+    <!-- ============================================================= -->
+    <section class="story" id="stargraphIntro">
+      <h2>Platform Impact Stargraph</h2>
+      <p>
+        This chart compares social media platforms using aggregated
+        values from the dataset. It shows associations, not causation.
+      </p>
+    </section>
+
+    <div class="viz-row">
+      <div class="viz-container">
+        <h3>Platform Impact Stargraph (Radar Chart)</h3>
+
+        <!-- Platform selector: tick 2-3 platforms to overlay their stars -->
+        <div class="stargraph-controls">
+          <span class="controls-label">Compare platforms (pick 2–3):</span>
+          <div id="platformChecklist" class="platform-checklist"></div>
+        </div>
+
+        <svg id="starChart" width="460" height="460"></svg>
+
+        <p class="stargraph-legend">
+          Each axis is scaled 0–1 relative to platforms in this dataset
+          (0 = lowest-average platform, 1 = highest-average). Higher
+          <strong>Sleep</strong> and <strong>Mental Health</strong> are
+          generally healthier; higher <strong>Daily Usage</strong>,
+          <strong>Academic Impact</strong>, <strong>Conflicts</strong>,
+          and <strong>Addiction</strong> are generally more concerning.
+          Raw averages are in the panel on the right.
+        </p>
+      </div>
+
+      <!-- Raw-value details panel -->
+      <div class="viz-container" id="starDetails">
+        <h3>Details (raw averages)</h3>
+        <p class="details-hint">Tick platforms to compare their reported averages.</p>
+      </div>
+    </div>
+
+    <section class="story insight">
+      <h2>Reading the Stargraph honestly</h2>
+      <p>
+        These are <strong>averages reported in this dataset</strong>, grouped
+        by each respondent's most-used platform. A larger star on a given axis
+        means that platform's users <em>reported</em> higher values on that
+        axis — it does <strong>not</strong> mean the platform causes those
+        outcomes. Several platforms have small sample sizes (shown as
+        <em>n</em> in the panel), so their shapes are less reliable.
+        Relationship status is categorical, so it is summarized by the most
+        common status rather than averaged.
+      </p>
+    </section>
+
     <footer>
       <p>
-        Built with D3.js for ECS 163. Data is a simplified, illustrative
-        model inspired by survey datasets on social media usage.
+        Built with D3.js for ECS 163. The 24-hour clock uses a simplified
+        illustrative model; the Platform Impact Stargraph uses aggregated
+        values from the student social-media survey dataset.
       </p>
     </footer>
   </main>

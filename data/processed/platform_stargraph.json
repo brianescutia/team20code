@@ -1,0 +1,697 @@
+{
+  "meta": {
+    "source": "data/raw/Students Social Media Addiction.csv",
+    "totalRespondents": 705,
+    "groupedBy": "Most_Used_Platform",
+    "axisOrder": [
+      "Daily Usage",
+      "Academic Impact",
+      "Sleep Hours",
+      "Mental Health",
+      "Conflicts",
+      "Addiction Score"
+    ],
+    "normalization": "min-max across platform averages: 0 = lowest-average platform, 1 = highest-average platform for that metric in this dataset. Raw averages are preserved per metric for the details panel.",
+    "normalizationDomains": {
+      "Daily Usage": {
+        "min": 2.52,
+        "max": 6.48
+      },
+      "Academic Impact": {
+        "min": 0.0,
+        "max": 100.0
+      },
+      "Sleep Hours": {
+        "min": 5.71,
+        "max": 8.35
+      },
+      "Mental Health": {
+        "min": 5.54,
+        "max": 8.0
+      },
+      "Conflicts": {
+        "min": 0.9,
+        "max": 3.46
+      },
+      "Addiction Score": {
+        "min": 3.0,
+        "max": 7.46
+      }
+    },
+    "honesty": "Associations in this dataset only, not causation. Axis directions are never flipped; 'higherMeans' states what a higher value means. Some platforms have small sample sizes (see each platform's 'n')."
+  },
+  "platforms": [
+    {
+      "platform": "Instagram",
+      "n": 249,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 4.87,
+          "normalizedValue": 0.593,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 69.1,
+          "normalizedValue": 0.691,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 7.02,
+          "normalizedValue": 0.496,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 6.12,
+          "normalizedValue": 0.236,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 2.94,
+          "normalizedValue": 0.797,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 6.55,
+          "normalizedValue": 0.796,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (58.2%)",
+      "relationshipBreakdown": {
+        "In Relationship": 94,
+        "Complicated": 10,
+        "Single": 145
+      }
+    },
+    {
+      "platform": "TikTok",
+      "n": 154,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 5.35,
+          "normalizedValue": 0.715,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 93.5,
+          "normalizedValue": 0.935,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 6.36,
+          "normalizedValue": 0.246,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 5.71,
+          "normalizedValue": 0.069,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 3.41,
+          "normalizedValue": 0.98,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 7.43,
+          "normalizedValue": 0.993,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (65.6%)",
+      "relationshipBreakdown": {
+        "Complicated": 8,
+        "Single": 101,
+        "In Relationship": 45
+      }
+    },
+    {
+      "platform": "Facebook",
+      "n": 123,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 4.51,
+          "normalizedValue": 0.503,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 30.1,
+          "normalizedValue": 0.301,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 7.36,
+          "normalizedValue": 0.625,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 6.72,
+          "normalizedValue": 0.48,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 2.43,
+          "normalizedValue": 0.598,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 5.67,
+          "normalizedValue": 0.599,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "In Relationship",
+      "relationshipSummary": "Most common: In Relationship (57.7%)",
+      "relationshipBreakdown": {
+        "In Relationship": 71,
+        "Single": 51,
+        "Complicated": 1
+      }
+    },
+    {
+      "platform": "WhatsApp",
+      "n": 54,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 6.48,
+          "normalizedValue": 1.0,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 100.0,
+          "normalizedValue": 1.0,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 5.87,
+          "normalizedValue": 0.061,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 5.54,
+          "normalizedValue": 0.0,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 3.46,
+          "normalizedValue": 1.0,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 7.46,
+          "normalizedValue": 1.0,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (53.7%)",
+      "relationshipBreakdown": {
+        "In Relationship": 25,
+        "Single": 29
+      }
+    },
+    {
+      "platform": "Twitter",
+      "n": 30,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 4.87,
+          "normalizedValue": 0.593,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 36.7,
+          "normalizedValue": 0.367,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 7.11,
+          "normalizedValue": 0.53,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 6.83,
+          "normalizedValue": 0.524,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 2.43,
+          "normalizedValue": 0.598,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 5.5,
+          "normalizedValue": 0.561,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (53.3%)",
+      "relationshipBreakdown": {
+        "Single": 16,
+        "In Relationship": 14
+      }
+    },
+    {
+      "platform": "LinkedIn",
+      "n": 21,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 2.52,
+          "normalizedValue": 0.0,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 0.0,
+          "normalizedValue": 0.0,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 7.29,
+          "normalizedValue": 0.598,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 8.0,
+          "normalizedValue": 1.0,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 0.9,
+          "normalizedValue": 0.0,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 3.81,
+          "normalizedValue": 0.182,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (38.1%)",
+      "relationshipBreakdown": {
+        "Single": 8,
+        "In Relationship": 8,
+        "Complicated": 5
+      }
+    },
+    {
+      "platform": "WeChat",
+      "n": 15,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 4.96,
+          "normalizedValue": 0.616,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 53.3,
+          "normalizedValue": 0.533,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 7.36,
+          "normalizedValue": 0.625,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 6.47,
+          "normalizedValue": 0.378,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 2.53,
+          "normalizedValue": 0.637,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 6.07,
+          "normalizedValue": 0.688,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "In Relationship",
+      "relationshipSummary": "Most common: In Relationship (100.0%)",
+      "relationshipBreakdown": {
+        "In Relationship": 15
+      }
+    },
+    {
+      "platform": "Snapchat",
+      "n": 13,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 5.09,
+          "normalizedValue": 0.649,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 92.3,
+          "normalizedValue": 0.923,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 5.71,
+          "normalizedValue": 0.0,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 5.54,
+          "normalizedValue": 0.0,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 3.23,
+          "normalizedValue": 0.91,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 7.46,
+          "normalizedValue": 1.0,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (38.5%)",
+      "relationshipBreakdown": {
+        "In Relationship": 4,
+        "Complicated": 4,
+        "Single": 5
+      }
+    },
+    {
+      "platform": "LINE",
+      "n": 12,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 3.25,
+          "normalizedValue": 0.184,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 0.0,
+          "normalizedValue": 0.0,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 8.35,
+          "normalizedValue": 1.0,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 8.0,
+          "normalizedValue": 1.0,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 1.0,
+          "normalizedValue": 0.039,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 3.0,
+          "normalizedValue": 0.0,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (100.0%)",
+      "relationshipBreakdown": {
+        "Single": 12
+      }
+    },
+    {
+      "platform": "KakaoTalk",
+      "n": 12,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 4.73,
+          "normalizedValue": 0.558,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 100.0,
+          "normalizedValue": 1.0,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 7.05,
+          "normalizedValue": 0.508,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 6.0,
+          "normalizedValue": 0.187,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 3.0,
+          "normalizedValue": 0.82,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 6.0,
+          "normalizedValue": 0.673,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "In Relationship",
+      "relationshipSummary": "Most common: In Relationship (50.0%)",
+      "relationshipBreakdown": {
+        "In Relationship": 6,
+        "Single": 6
+      }
+    },
+    {
+      "platform": "VKontakte",
+      "n": 12,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 4.25,
+          "normalizedValue": 0.437,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 0.0,
+          "normalizedValue": 0.0,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 7.75,
+          "normalizedValue": 0.773,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 7.0,
+          "normalizedValue": 0.593,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 2.0,
+          "normalizedValue": 0.43,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 5.0,
+          "normalizedValue": 0.448,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (50.0%)",
+      "relationshipBreakdown": {
+        "Single": 6,
+        "In Relationship": 6
+      }
+    },
+    {
+      "platform": "YouTube",
+      "n": 10,
+      "metrics": [
+        {
+          "name": "Daily Usage",
+          "rawValue": 4.08,
+          "normalizedValue": 0.394,
+          "unit": "hours/day",
+          "higherMeans": "more time on social media"
+        },
+        {
+          "name": "Academic Impact",
+          "rawValue": 30.0,
+          "normalizedValue": 0.3,
+          "unit": "% reporting Yes",
+          "higherMeans": "more students report academics are affected"
+        },
+        {
+          "name": "Sleep Hours",
+          "rawValue": 6.35,
+          "normalizedValue": 0.242,
+          "unit": "hours/night",
+          "higherMeans": "more sleep (generally healthier)"
+        },
+        {
+          "name": "Mental Health",
+          "rawValue": 6.6,
+          "normalizedValue": 0.431,
+          "unit": "score 0-10",
+          "higherMeans": "better self-reported mental health"
+        },
+        {
+          "name": "Conflicts",
+          "rawValue": 2.2,
+          "normalizedValue": 0.508,
+          "unit": "avg conflicts",
+          "higherMeans": "more conflicts over social media"
+        },
+        {
+          "name": "Addiction Score",
+          "rawValue": 6.1,
+          "normalizedValue": 0.695,
+          "unit": "score 0-10",
+          "higherMeans": "higher self-reported addiction"
+        }
+      ],
+      "mostCommonRelationship": "Single",
+      "relationshipSummary": "Most common: Single (50.0%)",
+      "relationshipBreakdown": {
+        "Single": 5,
+        "In Relationship": 1,
+        "Complicated": 4
+      }
+    }
+  ]
+}
