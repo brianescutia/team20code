@@ -9,21 +9,114 @@
 </head>
 <body>
   <header>
-    <h1>How Social Media Eats Your Day</h1>
+    <h1>How Social Media Reshapes Your Day</h1>
     <p class="subtitle">
-      An interactive visualization exploring how rising social media
-      addiction reshapes a typical 24-hour day.
+      An interactive visualization exploring how social media use reshapes a
+      24-hour day, with the clearest data-backed cost appearing in focus and
+      productivity.
     </p>
   </header>
 
   <main>
-    <!-- STORY SECTION 1: BASELINE -->
+    <!-- ============================================================= -->
+    <!-- SECTION 1: BUBBLE PLOT — Introduce the overall problem        -->
+    <!-- "Unhealthy" Social Media Usage from Dataset 1                 -->
+    <!-- ============================================================= -->
     <section class="story">
-      <h2>1. A Balanced Baseline</h2>
+      <h2>1. What Does Unhealthy Social Media Use Look Like?</h2>
       <p>
-        At low social-media usage, the average day is roughly balanced
-        between sleep, work or school, and free time. Social media
-        occupies only a small slice of the clock.
+        Each bubble represents one of 2,000 surveyed users. Bubble size shows
+        daily usage hours; color shows interaction intensity — likes, comments,
+        shares, and messages per day combined.
+      </p>
+      <p>
+        About <strong>35% of users self-report at least moderate sleep
+        disruption</strong>, yet average sleep hours stay nearly flat across
+        all disruption groups. People feel the cost of social media in their
+        sleep routine even when the raw hour count does not change much. This
+        tension — felt disruption without a clear drop in averages — is the
+        entry point to the story: the real costs appear in the quality of
+        focused time, not in blunt hourly averages.
+      </p>
+    </section>
+
+    <div class="viz-row">
+      <div class="viz-container bubble-container">
+        <h3>"Unhealthy" Social Media Usage</h3>
+        <svg id="bubbleChart" width="680" height="420"></svg>
+        <p class="chart-note">
+          Data: Social Media User Behavior dataset (n = 2,000 synthetic records).
+          Interaction score = likes + comments + shares + DMs + posts/day.
+          Mental health scores and usage hours show similar averages across
+          sleep disruption groups — individual variation is high.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- SECTION 2: PLATFORM STARGRAPH — Narrow the story by platform  -->
+    <!-- ============================================================= -->
+    <section class="story" id="stargraphIntro">
+      <h2>2. Disruption by Platform</h2>
+      <p>
+        This chart compares social media platforms using aggregated values from
+        the student dataset. It shows associations, not causation.
+      </p>
+    </section>
+
+    <div class="viz-row">
+      <div class="viz-container">
+        <h3>Platform Impact Stargraph (Radar Chart)</h3>
+
+        <!-- Platform selector: toggle platforms to overlay their stars -->
+        <div class="stargraph-controls">
+          <span class="controls-label">Select platforms to compare:</span>
+          <div id="platformChecklist" class="platform-checklist"></div>
+        </div>
+
+        <svg id="starChart" width="460" height="460"></svg>
+
+        <p class="stargraph-legend">
+          Each axis is scaled 0–1 relative to platforms in this dataset
+          (0 = lowest-average platform, 1 = highest-average). Higher
+          <strong>Sleep</strong> and <strong>Mental Health</strong> are
+          generally healthier; higher <strong>Daily Usage</strong>,
+          <strong>Academic Impact</strong>, <strong>Conflicts</strong>,
+          and <strong>Addiction</strong> are generally more concerning.
+          Raw averages are in the panel on the right.
+        </p>
+      </div>
+
+      <!-- Raw-value details panel -->
+      <div class="viz-container" id="starDetails">
+        <h3>Details (raw averages)</h3>
+        <p class="details-hint">Tick platforms to compare their reported averages.</p>
+      </div>
+    </div>
+
+    <section class="story insight">
+      <h2>Reading the Stargraph Honestly</h2>
+      <p>
+        These are <strong>averages reported in this dataset</strong>, grouped
+        by each respondent's most-used platform. A larger star on a given axis
+        means that platform's users <em>reported</em> higher values on that
+        axis — it does <strong>not</strong> mean the platform causes those
+        outcomes. Several platforms have small sample sizes (shown as
+        <em>n</em> in the panel), so their shapes are less reliable.
+        Relationship status is categorical, so it is summarized by the most
+        common status rather than averaged.
+      </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- SECTION 3: CLOCK — Main interaction                           -->
+    <!-- ============================================================= -->
+    <section class="story">
+      <h2>3. A Balanced Baseline</h2>
+      <p>
+        At lower social media use, the day is easier to read as a balanced
+        schedule. Sleep and study time are not the whole story, though. In our
+        data, the bigger difference appears in focus and productivity.
       </p>
     </section>
 
@@ -59,9 +152,36 @@
       </div>
     </div>
 
-    <!-- STORY SECTION 2: INTERACTION -->
+    <!-- FOCUS / PRODUCTIVITY PANEL -->
+    <div class="viz-row">
+      <div class="viz-container focus-panel">
+        <h3>Quality of Focused Time</h3>
+        <p class="focus-note">
+          Sleep and study hours stay roughly flat across addiction levels — the
+          clearest cost is in focus and productivity. Each bar goes from full
+          green (low addiction) to empty red (high addiction).
+        </p>
+
+        <div class="quality-row">
+          <span class="quality-label">Focus Score</span>
+          <span id="focusValue" class="quality-value">98.1 / 100</span>
+        </div>
+        <div class="focus-bar-outer">
+          <div id="focusBarInner" class="focus-bar-inner"></div>
+        </div>
+
+        <div class="quality-row" style="margin-top: 16px;">
+          <span class="quality-label">Productivity Score</span>
+          <span id="productivityValue" class="quality-value">55.9 / 100</span>
+        </div>
+        <div class="productivity-bar-outer">
+          <div id="productivityBarInner" class="productivity-bar-inner"></div>
+        </div>
+      </div>
+    </div>
+
     <section class="story">
-      <h2>2. The Pull of the Feed</h2>
+      <h2>The Pull of the Feed</h2>
       <p id="dynamicNarrative">
         As addiction rises, social media expands and claims more of the
         day. Notice how the red segment grows while other activities
@@ -69,9 +189,8 @@
       </p>
     </section>
 
-    <!-- STORY SECTION 3: CONSEQUENCES -->
     <section class="story">
-      <h2>3. The Hidden Cost</h2>
+      <h2>The Hidden Cost</h2>
       <p id="consequenceText">
         Sleep, productivity, and free time all suffer as social media
         consumption grows. These trade-offs are often invisible in the
@@ -79,82 +198,29 @@
       </p>
     </section>
 
-    <!-- PRELIMINARY INSIGHT -->
     <section class="story insight">
       <h2>Preliminary Insight</h2>
       <p>
-        This visualization makes the trade-off between social-media
-        time and essential daily activities visible. Rather than asking
-        the viewer to imagine the cost of an extra hour of scrolling,
-        the clock literally shows that hour being taken away from
-        sleep, productive time, or rest. The simplified day-budget
-        model is intended as a thinking tool for our final analysis,
-        not a statistical claim about any specific population.
+        This visualization uses the 24-hour day as a metaphor, not as a strict
+        causal model. The clearest pattern in our data is that higher social
+        media use is associated with lower focus and productivity. The clock
+        helps viewers reason about trade-offs, while the focus panel shows the
+        strongest data-backed effect.
       </p>
-    </section>
-
-    <!-- ============================================================= -->
-    <!-- SECTION: PLATFORM IMPACT STARGRAPH (added by Brian)           -->
-    <!-- A D3 radar/star chart comparing platforms on aggregated       -->
-    <!-- survey values. Independent of the clock viz above.            -->
-    <!-- ============================================================= -->
-    <section class="story" id="stargraphIntro">
-      <h2>Platform Impact Stargraph</h2>
       <p>
-        This chart compares social media platforms using aggregated
-        values from the dataset. It shows associations, not causation.
-      </p>
-    </section>
-
-    <div class="viz-row">
-      <div class="viz-container">
-        <h3>Platform Impact Stargraph (Radar Chart)</h3>
-
-        <!-- Platform selector: tick 2-3 platforms to overlay their stars -->
-        <div class="stargraph-controls">
-          <span class="controls-label">Compare platforms (pick 2–3):</span>
-          <div id="platformChecklist" class="platform-checklist"></div>
-        </div>
-
-        <svg id="starChart" width="460" height="460"></svg>
-
-        <p class="stargraph-legend">
-          Each axis is scaled 0–1 relative to platforms in this dataset
-          (0 = lowest-average platform, 1 = highest-average). Higher
-          <strong>Sleep</strong> and <strong>Mental Health</strong> are
-          generally healthier; higher <strong>Daily Usage</strong>,
-          <strong>Academic Impact</strong>, <strong>Conflicts</strong>,
-          and <strong>Addiction</strong> are generally more concerning.
-          Raw averages are in the panel on the right.
-        </p>
-      </div>
-
-      <!-- Raw-value details panel -->
-      <div class="viz-container" id="starDetails">
-        <h3>Details (raw averages)</h3>
-        <p class="details-hint">Tick platforms to compare their reported averages.</p>
-      </div>
-    </div>
-
-    <section class="story insight">
-      <h2>Reading the Stargraph honestly</h2>
-      <p>
-        These are <strong>averages reported in this dataset</strong>, grouped
-        by each respondent's most-used platform. A larger star on a given axis
-        means that platform's users <em>reported</em> higher values on that
-        axis — it does <strong>not</strong> mean the platform causes those
-        outcomes. Several platforms have small sample sizes (shown as
-        <em>n</em> in the panel), so their shapes are less reliable.
-        Relationship status is categorical, so it is summarized by the most
-        common status rather than averaged.
+        <em>
+          These charts show associations in synthetic/observational datasets.
+          They should not be read as proof that a specific platform directly
+          causes a specific outcome.
+        </em>
       </p>
     </section>
 
     <footer>
       <p>
-        Built with D3.js for ECS 163. The 24-hour clock uses a simplified
-        illustrative model; the Platform Impact Stargraph uses aggregated
-        values from the student social-media survey dataset.
+        Built with D3.js for ECS 163. The 24-hour clock uses real group averages
+        from the Social Media Productivity dataset; the Platform Impact Stargraph
+        uses aggregated values from the student social-media survey dataset.
       </p>
     </footer>
   </main>
