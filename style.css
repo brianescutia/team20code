@@ -1,92 +1,167 @@
-/* Base layout and typography */
+/* ============================================================
+   Base reset and typography
+   ============================================================ */
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
-  background: #f7f7fb;
+  background: #f0f2f7;
   color: #222;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
+/* ============================================================
+   Page header
+   ============================================================ */
 header {
-  background: linear-gradient(135deg, #2c3e50, #4a6fa5);
+  background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 55%, #4a6fa5 100%);
   color: #fff;
-  padding: 36px 24px;
+  padding: 52px 24px 44px;
   text-align: center;
 }
 
 header h1 {
-  margin: 0 0 8px;
-  font-size: 2.2rem;
+  font-size: 2.3rem;
+  letter-spacing: -0.3px;
+  margin-bottom: 12px;
 }
 
 .subtitle {
-  margin: 0;
   font-size: 1.05rem;
-  opacity: 0.9;
-}
-
-main {
-  max-width: 1080px;
+  opacity: 0.88;
+  max-width: 620px;
   margin: 0 auto;
-  padding: 24px;
+  line-height: 1.65;
 }
 
-/* Story sections */
+/* ============================================================
+   Main container
+   ============================================================ */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+/* ============================================================
+   Story / narrative sections
+   ============================================================ */
 .story {
   background: #fff;
-  border-left: 5px solid #4a6fa5;
-  padding: 16px 20px;
-  margin: 20px 0;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  padding: 22px 28px;
+  margin: 28px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  border-top: 3px solid #4a6fa5;
 }
 
 .story h2 {
-  margin-top: 0;
+  margin-bottom: 8px;
   color: #2c3e50;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
-/* Slider controls */
+.story p {
+  color: #444;
+  font-size: 0.97rem;
+}
+
+.story p + p {
+  margin-top: 8px;
+}
+
+/* Insight / callout variant */
+.story.insight {
+  border-top-color: #27ae60;
+  background: #f8fffc;
+}
+
+.story.insight p em {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   Addiction slider controls
+   ============================================================ */
 .controls {
   background: #fff;
-  padding: 20px;
-  border-radius: 6px;
+  padding: 28px 24px 22px;
+  border-radius: 10px;
   text-align: center;
-  margin: 20px 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin: 28px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
 }
 
 .controls label {
   display: block;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.1rem;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  color: #2c3e50;
 }
 
 #addictionValue {
   color: #c0392b;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
 }
 
+/* Custom range input */
 #addictionSlider {
+  -webkit-appearance: none;
+  appearance: none;
   width: 80%;
   max-width: 520px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #f1c40f, #e67e22, #c0392b);
+  outline: none;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+#addictionSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #c0392b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+#addictionSlider::-webkit-slider-thumb:hover {
+  box-shadow: 0 2px 14px rgba(192, 57, 43, 0.45);
+  transform: scale(1.12);
+}
+
+#addictionSlider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #c0392b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   cursor: pointer;
 }
 
 .hint {
-  font-size: 0.9rem;
-  color: #666;
-  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: #888;
+  margin-top: 10px;
 }
 
-/* Visualization layout */
+/* ============================================================
+   Visualization layout
+   ============================================================ */
 .viz-row {
   display: flex;
   flex-wrap: wrap;
@@ -97,19 +172,26 @@ main {
 
 .viz-container {
   background: #fff;
-  padding: 16px;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  transition: box-shadow 0.2s;
+}
+
+.viz-container:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.11);
 }
 
 .viz-container h3 {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   text-align: center;
   color: #2c3e50;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 
-/* D3 chart labels */
+/* ============================================================
+   D3 chart labels and axes
+   ============================================================ */
 .segment-label {
   font-size: 12px;
   font-weight: 600;
@@ -138,17 +220,145 @@ main {
   stroke: #ccc;
 }
 
+.axis-label {
+  font-size: 12px;
+  fill: #444;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
 footer {
   text-align: center;
   font-size: 0.85rem;
-  color: #777;
-  padding: 16px 0;
+  color: #888;
+  padding: 24px 0 8px;
 }
 
-/* ---------- Platform Impact Stargraph (radar chart) ---------- */
+/* ============================================================
+   Bubble plot
+   ============================================================ */
+.bubble-container {
+  flex: 1 1 700px;
+  max-width: 880px;
+}
+
+.chart-note {
+  font-size: 0.8rem;
+  color: #999;
+  margin: 8px 0 0;
+  max-width: 680px;
+}
+
+.bubble {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.bubble:hover {
+  opacity: 1 !important;
+  stroke: #333 !important;
+  stroke-width: 1.5 !important;
+}
+
+.bubble-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(30, 42, 55, 0.96);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 8px 11px;
+  border-radius: 6px;
+  line-height: 1.5;
+  max-width: 220px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
+
+/* ============================================================
+   Focus / productivity quality panel
+   ============================================================ */
+.focus-panel {
+  flex: 1 1 600px;
+  max-width: 860px;
+}
+
+.focus-note {
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0 0 18px;
+}
+
+.quality-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7px;
+}
+
+.quality-label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.95rem;
+}
+
+.quality-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #c0392b;
+}
+
+.focus-bar-outer {
+  background: #ececec;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.focus-bar-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Track is the full-width background; fill depletes left→right as addiction rises */
+.focus-track {
+  width: 100%;
+  height: 26px;
+  background: #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.focus-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease, background 0.6s ease;
+}
+
+.productivity-bar-outer {
+  background: #ececec;
+  border-radius: 5px;
+  height: 28px;
+  overflow: hidden;
+}
+
+.productivity-bar-inner {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.6s ease, background 0.6s ease;
+}
+
+/* ============================================================
+   Platform Impact Stargraph (radar chart)
+   ============================================================ */
+#starChart,
+#clockChart {
+  overflow: visible; /* let axis labels draw outside SVG bounds */
+}
+
 .stargraph-controls {
   text-align: center;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   max-width: 460px;
 }
 
@@ -156,44 +366,75 @@ footer {
   display: block;
   font-weight: 600;
   color: #2c3e50;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
 }
 
+/* Pill-style toggle buttons for platform selection */
 .platform-checklist {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: 7px;
   justify-content: center;
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 .platform-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.85rem;
-  color: #333;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1.5px solid #dde1ea;
+  background: #fff;
+  font-size: 0.8rem;
+  color: #444;
   cursor: pointer;
+  user-select: none;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+/* Hide the native checkbox — the pill itself acts as the toggle */
+.platform-item input[type="checkbox"] {
+  display: none;
+}
+
+/* Selected state */
+.platform-item:has(input:checked) {
+  background: #eef2fb;
+  border-color: #4a6fa5;
+  color: #1e3a5f;
+  font-weight: 600;
+  box-shadow: 0 1px 5px rgba(74, 111, 165, 0.2);
+}
+
+.platform-item:hover:not(:has(input:checked)) {
+  border-color: #b0b8cc;
+  background: #f5f6fb;
 }
 
 .platform-item .swatch {
   display: inline-block;
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 3px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
 .stargraph-legend {
   max-width: 460px;
-  font-size: 0.8rem;
-  color: #666;
-  margin: 8px auto 0;
+  font-size: 0.78rem;
+  color: #777;
+  margin: 10px auto 0;
+  line-height: 1.5;
 }
 
-/* Radar chart elements */
+/* Radar chart SVG elements */
 .radar-grid {
   fill: none;
-  stroke: #ddd;
+  stroke: #e2e5eb;
 }
 
 .radar-axis-line {
@@ -207,9 +448,9 @@ footer {
   fill: #2c3e50;
 }
 
-/* fill/stroke colors are set inline per platform so stars can overlap */
+/* fill/stroke set inline per platform; opacity scales with number selected */
 .radar-area {
-  fill-opacity: 0.18;
+  fill-opacity: 0.15;
   stroke-width: 2;
 }
 
@@ -219,103 +460,103 @@ footer {
   cursor: pointer;
 }
 
-/* Details panel */
+/* Details panel — vertical cards, grows to fill remaining row space */
 #starDetails {
-  min-width: 260px;
-  max-width: 320px;
+  flex: 1 1 240px;
+  min-width: 220px;
+  max-width: 340px;
   text-align: left;
 }
 
+.details-dynamic {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .details-hint {
-  font-size: 0.9rem;
-  color: #888;
-}
-
-.details-platform {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #2c3e50;
-  margin: 0 0 2px;
-}
-
-.details-n {
-  font-size: 0.8rem;
-  color: #888;
-  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #999;
 }
 
 .details-warning {
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: #c0392b;
-  background: #fdecea;
-  border-radius: 4px;
-  padding: 6px 8px;
+  background: #fef0ee;
+  border-radius: 5px;
+  padding: 7px 10px;
   margin: 0 0 10px;
 }
 
-.details-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
+/* Platform detail cards — one card per platform, stacks vertically */
+.platform-card {
+  border: 1px solid #e8eaf0;
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: #fafbfd;
 }
 
-.details-table td {
-  padding: 4px 2px;
-  border-bottom: 1px solid #eee;
+.platform-card-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
 }
 
-.details-table td.metric-name {
-  color: #444;
-}
-
-.details-table td.metric-value {
-  text-align: right;
-  font-weight: 600;
-  color: #2c3e50;
-  white-space: nowrap;
-}
-
-.details-table th {
-  font-size: 0.8rem;
-  text-align: right;
-  padding: 4px 2px;
-  border-bottom: 2px solid #ddd;
-  white-space: nowrap;
-}
-
-.details-table th.platform-head {
-  font-weight: 700;
-}
-
-.details-table th .swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  margin-right: 3px;
-  vertical-align: middle;
-}
-
-.details-rel {
-  margin-top: 10px;
+.platform-card-header strong {
   font-size: 0.9rem;
   color: #2c3e50;
 }
 
-.details-rel strong {
-  color: #4a6fa5;
+.platform-card-n {
+  font-size: 0.75rem;
+  color: #999;
+  margin-left: auto;
+}
+
+.platform-card-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8rem;
+  padding: 3px 0;
+  border-bottom: 1px solid #eef0f4;
+}
+
+.card-metric-name {
+  color: #666;
+  flex-shrink: 0;
+  padding-right: 8px;
+}
+
+.card-metric-value {
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: right;
+}
+
+.card-warning {
+  font-size: 0.75rem;
+  padding: 4px 6px;
+  margin: 0 0 6px;
 }
 
 /* Shared tooltip for radar vertices */
 .radar-tooltip {
   position: absolute;
   pointer-events: none;
-  background: rgba(44, 62, 80, 0.95);
+  background: rgba(30, 42, 55, 0.96);
   color: #fff;
   font-size: 0.8rem;
-  padding: 6px 9px;
-  border-radius: 4px;
-  line-height: 1.35;
+  padding: 7px 10px;
+  border-radius: 6px;
+  line-height: 1.45;
   max-width: 220px;
   opacity: 0;
   transition: opacity 0.15s;
