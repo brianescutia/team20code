@@ -1,4 +1,4 @@
-# How Social Media Eats Your Day
+# How Social Media Reshapes Your Day
 
 An interactive D3.js visualization for the ECS 163 final project
 (Team 20). It opens with a bubble plot of social media user behavior,
@@ -8,17 +8,17 @@ work/school, and free time for more screen time.
 
 ## Description
 
-The project visualizes the daily routine of an average person as a
-**24-hour donut clock**. Four activities — Sleep, Work/School,
-Free Time, and Social Media — fill the clock and always sum to
-24 hours.
+The project follows a Martini Glass structure with three visualization
+panels that guide the viewer from broad context into free exploration.
 
-An **addiction-score slider (0–10)** drives the visualization:
+**Bubble Chart** — shows 2,000 surveyed users. X-axis is sleep disruption
+level, Y-axis is mental health score, bubble size is daily usage hours,
+color is interaction intensity (likes + comments + shares + DMs). Hover
+any bubble for a tooltip with the raw values.
 
-- **0** — a balanced baseline day with minimal social media.
-- **5** — social media starts displacing free time and sleep.
-- **10** — social media dominates, visibly consuming sleep and
-  productive hours; the slice also turns deep red to convey urgency.
+**Platform Radar Chart** — compares social media platforms across six
+metrics using animated D3 polygons. Toggle platforms with the pill
+buttons and each one gets a detail card with raw averages and sample size.
 
 A companion **bar chart** shows the same hours in a simpler form, a
 **focus / productivity panel** tracks how those scores shift with the
@@ -84,9 +84,21 @@ platform, shown in the details panel.
 
 ### Regenerate the processed data
 
-```bash
-python3 scripts/process_platform_stargraph.py
-```
+## Datasets
+
+All three are from Kaggle and are synthetic. They are not included in
+the repo — download each one and place it in `data/raw/` before running.
+
+| #   | File                                  | Rows  | Download                                                                                              | Used for              |
+| --- | ------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- | --------------------- |
+| 1   | `social_media_user_behavior.csv`      | 2,000 | [Kaggle ↗](https://www.kaggle.com/datasets/hamnamunir/social-media-user-behavior)                     | Bubble chart          |
+| 2   | `social_media_productivity_6000.csv`  | 6,000 | [Kaggle ↗](https://www.kaggle.com/datasets/asifxzaman/social-media-addiction-vs-productivity-dataset) | Clock + quality panel |
+| 3   | `Students Social Media Addiction.csv` | 705   | [Kaggle ↗](https://www.kaggle.com/datasets/aminasalamt/social-media-dataset-2025)                     | Radar chart           |
+
+### Clock group means (from Dataset 2)
+
+Computed from 5,880 valid rows. The clock interpolates between these
+three points as you drag the slider:
 
 This reads the raw CSV, groups by platform, computes the averages and
 the "% Yes" academic-impact summary, finds the most common relationship
@@ -148,12 +160,9 @@ for details.
 
 ## Installation
 
-No build step or package install is required.
+No build step needed.
 
-1. Clone or download this repository.
-2. Make sure you have a modern browser (Chrome, Firefox, Safari, or
-   Edge). D3.js v7 is loaded from a CDN, so an internet connection is
-   needed the first time the page loads.
+1. Clone the repo:
 
 ```bash
 git clone https://github.com/brianescutia/team20code.git
@@ -166,19 +175,21 @@ Optional: regenerate the radar JSON (already committed in the repo):
 python3 scripts/process_platform_stargraph.py
 ```
 
-## Execution / Demo
+4. D3.js v7 loads from a CDN so you need internet on first load.
 
-You can run the project two ways.
+## Execution
 
-**Option A — open the HTML file directly:**
+### Step 1 — Generate the radar chart data
 
-Double-click `index.html`, or:
+Already included in the repo, but run this if you change the raw CSV:
 
 ```bash
-open index.html   # macOS
+python3 scripts/process_platform_stargraph.py
 ```
 
-**Option B — serve it locally (recommended):**
+Outputs `data/processed/platform_stargraph.json`.
+
+### Step 2 — Run the site
 
 The bubble plot and radar chart load CSV/JSON files, so a local server
 is the most reliable way to run the full demo.
@@ -187,9 +198,15 @@ is the most reliable way to run the full demo.
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000` in your browser.
+Or right-click index.html and open live server
 
-## Interactions to Try
+Open `http://localhost:8000` in your browser.
+
+> Opening `index.html` directly won't work in most browsers because
+> `d3.csv()` gets blocked by CORS when served from `file://`. Use the
+> local server instead.
+
+## Interactions
 
 - Hover over **bubbles** in the opening chart to see usage, mental
   health, and interaction details.
@@ -212,14 +229,14 @@ team20code/
 ├── style.css       # styling (bubble + clock + bar + radar/stargraph)
 ├── script.js       # D3.js bubble + clock + bar + narrative + radar stargraph
 ├── scripts/
-│   └── process_platform_stargraph.py   # builds the stargraph JSON
+│   └── process_platform_stargraph.py        # builds the radar JSON
 ├── data/
 │   ├── raw/
 │   │   ├── social_media_user_behavior.csv        # Dataset 1 (bubble plot)
 │   │   ├── social_media_productivity_6000.csv    # Dataset 2 (clock means)
 │   │   └── Students Social Media Addiction.csv   # Dataset 3 (radar source)
 │   └── processed/
-│       └── platform_stargraph.json     # per-platform aggregates for D3
+│       └── platform_stargraph.json              # generated by script above
 └── README.md
 ```
 
@@ -240,5 +257,6 @@ team20code/
 
 ## Built With
 
-- [D3.js v7](https://d3js.org/) for the interactive visualizations.
-- Plain HTML, CSS, and JavaScript — no framework or build tools.
+- [D3.js v7](https://d3js.org/)
+- Plain HTML, CSS, and JavaScript — no framework or build tools
+- Python 3 standard library — preprocessing script only
