@@ -1,217 +1,156 @@
-# How Social Media Eats Your Day
+# How Social Media Reshapes Your Day
 
-An interactive D3.js visualization for the ECS 163 final project.
-It shows how a rising **social media addiction score** reshapes a
-typical 24-hour day, trading sleep, work/school, and free time for
-more screen time.
+An interactive D3.js visualization for ECS 163. Shows how social media
+addiction reshapes a 24-hour day — and why the real cost is quality of
+focused time, not hours of sleep.
 
 ## Description
 
-The project visualizes the daily routine of an average person as a
-**24-hour donut clock**. Four activities — Sleep, Work/School,
-Free Time, and Social Media — fill the clock and always sum to
-24 hours.
+The project follows a Martini Glass structure with three visualization
+panels that guide the viewer from broad context into free exploration.
 
-An **addiction-score slider (0–10)** drives the visualization:
+**Bubble Chart** — shows 2,000 surveyed users. X-axis is sleep disruption
+level, Y-axis is mental health score, bubble size is daily usage hours,
+color is interaction intensity (likes + comments + shares + DMs). Hover
+any bubble for a tooltip with the raw values.
 
-- **0** — a balanced baseline day with minimal social media.
-- **5** — social media starts displacing free time and sleep.
-- **10** — social media dominates, visibly consuming sleep and
-  productive hours; the slice also turns deep red to convey urgency.
+**Platform Radar Chart** — compares social media platforms across six
+metrics using animated D3 polygons. Toggle platforms with the pill
+buttons and each one gets a detail card with raw averages and sample size.
 
-A companion **bar chart** shows the same hours in a simpler form, and
-short **storytelling sections** narrate the baseline, the rise of
-addictive use, and its consequences. The narrative text and the
-"Preliminary Insight" framing update dynamically as the slider moves.
+**24-Hour Clock** — the main interaction. A donut chart splits the day
+into Sleep, Work/School, Free Time, and Social Media. A slider from 0–10
+interpolates between real group means from Dataset 2. As addiction rises,
+the Social Media wedge grows red and Free Time shrinks.
+
+**Quality Panel** — two bars that go from full green (low addiction) to
+empty red (high addiction), showing Focus Score and Productivity Score.
+Both are normalized to the observed data range. Productivity drops from
+55.9 to 19.9 while sleep stays flat at ~6.4 hours either way.
 
 ## Visualizations
 
-1. **24-hour clock (donut chart)** — main D3 visualization. Each
-   activity is a slice whose angle is proportional to hours. Smooth
-   D3 transitions interpolate the arcs as the slider changes. The
-   social-media slice color ramps from orange to red with the score.
-2. **Bar chart** — secondary D3 visualization. Horizontal bars for
-   each activity update with the slider so absolute hours are easy to
-   compare.
-3. **Platform Impact Stargraph (radar chart)** — compares social media
-   platforms on six aggregated metrics. Tick 2–3 platforms to **overlay
-   their stars** (each gets its own color, shown in the checklist and a
-   side-by-side details table); shapes animate in and out with smooth
-   transitions. See the dedicated section below.
+1. **Bubble chart** — D3 scatter with jitter, four visual channels:
+   position, size, color. 2,000 points loaded via `d3.csv` at runtime.
+2. **Radar chart** — D3 polygon with `attrTween` on the `points`
+   attribute for smooth enter/exit animation. Six normalized axes.
+3. **24-hour clock** — D3 donut with arc tween transitions. Slider drives
+   piecewise linear interpolation between three group means.
+4. **Bar chart** — same data as the clock, horizontal bars, updates in
+   sync with the slider.
+5. **Focus / productivity bars** — HTML bars normalized to the observed
+   data range, color shifts green → red as addiction rises.
 
-## Platform Impact Stargraph
+## Datasets
 
-A D3 radar/star chart that compares social media platforms using
-**real aggregated values** from the student survey dataset. Tick 2–3
-platforms in the checklist to overlay their stars and compare them at
-once — each platform keeps a consistent color across the chart, the
-checklist swatch, and the side-by-side details table. Each platform is
-grouped by the respondent's `Most_Used_Platform`, and its star shape
-shows six metrics:
+All three are from Kaggle and are synthetic. They are not included in
+the repo — download each one and place it in `data/raw/` before running.
 
-| Axis             | Source column                  | Meaning of a higher value |
-|------------------|--------------------------------|---------------------------|
-| Daily Usage      | `Avg_Daily_Usage_Hours`        | more time on social media |
-| Academic Impact  | `Affects_Academic_Performance` | more students report academics are affected (**% answering "Yes"**) |
-| Sleep Hours      | `Sleep_Hours_Per_Night`        | more sleep (generally healthier) |
-| Mental Health    | `Mental_Health_Score`          | better self-reported mental health |
-| Conflicts        | `Conflicts_Over_Social_Media`  | more conflicts over social media |
-| Addiction Score  | `Addicted_Score`               | higher self-reported addiction |
+| #   | File                                  | Rows  | Download                                                                                              | Used for              |
+| --- | ------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- | --------------------- |
+| 1   | `social_media_user_behavior.csv`      | 2,000 | [Kaggle ↗](https://www.kaggle.com/datasets/hamnamunir/social-media-user-behavior)                     | Bubble chart          |
+| 2   | `social_media_productivity_6000.csv`  | 6,000 | [Kaggle ↗](https://www.kaggle.com/datasets/asifxzaman/social-media-addiction-vs-productivity-dataset) | Clock + quality panel |
+| 3   | `Students Social Media Addiction.csv` | 705   | [Kaggle ↗](https://www.kaggle.com/datasets/aminasalamt/social-media-dataset-2025)                     | Radar chart           |
 
-Relationship status (`Relationship_Status`) is **categorical**
-(Single / In Relationship / Complicated), so it is **not averaged**.
-Instead the chart summarizes it as the **most common status** per
-platform, shown in the details panel.
+### Clock group means (from Dataset 2)
 
-### Data files
+Computed from 5,880 valid rows. The clock interpolates between these
+three points as you drag the slider:
 
-- **Raw data:** `data/raw/Students Social Media Addiction.csv`
-  (705 respondents; columns include `Most_Used_Platform`,
-  `Avg_Daily_Usage_Hours`, `Affects_Academic_Performance`,
-  `Sleep_Hours_Per_Night`, `Mental_Health_Score`, `Relationship_Status`,
-  `Conflicts_Over_Social_Media`, `Addicted_Score`).
-- **Processed data:** `data/processed/platform_stargraph.json`
-  (small, per-platform aggregates the radar chart loads at runtime).
+| Group             | Social Media (h) | Productivity | Focus | Sleep (h) |
+| ----------------- | ---------------- | ------------ | ----- | --------- |
+| Low (slider 0)    | 1.46             | 55.92        | 98.13 | 6.38      |
+| Medium (slider 5) | 3.31             | 41.31        | 96.62 | 6.39      |
+| High (slider 10)  | 6.65             | 19.89        | 88.97 | 6.39      |
 
-### Regenerate the processed data
+## Installation
+
+No build step needed.
+
+1. Clone the repo:
+
+   ```bash
+   git clone <your-repo-url>
+   cd team20code
+   ```
+
+2. Download the three datasets from the Kaggle links above and drop
+   the CSV files into `data/raw/`.
+
+3. You need Python 3 for the preprocessing script — no pip installs,
+   just the standard library.
+
+4. D3.js v7 loads from a CDN so you need internet on first load.
+
+## Execution
+
+### Step 1 — Generate the radar chart data
+
+Already included in the repo, but run this if you change the raw CSV:
 
 ```bash
 python3 scripts/process_platform_stargraph.py
 ```
 
-This reads the raw CSV, groups by platform, computes the averages and
-the "% Yes" academic-impact summary, finds the most common relationship
-status, min-max normalizes each metric across platforms, and writes
-`data/processed/platform_stargraph.json`. The script uses only the
-Python standard library (no pandas needed).
+Outputs `data/processed/platform_stargraph.json`.
 
-### How the numbers are scaled (honesty note)
-
-- **Raw averages** are kept for every metric and shown in the details
-  panel and tooltips, so nothing is hidden.
-- The **radar shape** uses **min-max normalization across platform
-  averages**: `0` = the lowest-average platform for that metric in this
-  dataset, `1` = the highest-average platform. This makes differences
-  visible; it is a **relative** position, not an absolute score.
-- Axis directions are **never flipped**. A `higherMeans` note states
-  what a larger value represents on each axis. Higher **Sleep** and
-  **Mental Health** are generally healthier; higher **Daily Usage**,
-  **Academic Impact**, **Conflicts**, and **Addiction** are generally
-  more concerning.
-
-### Limitations / assumptions
-
-- These are **associations in this dataset**, not causation. A larger
-  star does **not** mean a platform *causes* worse sleep, mental health,
-  or academics — only that its users *reported* those averages.
-- **Academic Impact is derived**: the source column is a Yes/No field,
-  so we report the **percentage answering "Yes"** rather than an
-  academic score.
-- **Relationship status is categorical** and was **summarized by most
-  common status, not averaged.**
-- Several platforms have **small sample sizes** (e.g. YouTube n=10,
-  LINE/KakaoTalk/VKontakte n=12). The chart shows each platform's `n`
-  and warns when `n < 30`; treat thin-sample shapes as rough.
-
-## Datasets / Data Note
-
-The visualization uses a **simplified, processed day-budget model**
-inspired by survey-style datasets on social media usage that informed
-our proposal. Hours per activity are computed as linear functions of
-the addiction score:
-
-| Activity      | Score 0 | Score 10 |
-|---------------|---------|----------|
-| Sleep         | 8.0 h   | 5.0 h    |
-| Work/School   | 8.0 h   | 5.0 h    |
-| Free Time     | 6.0 h   | 2.0 h    |
-| Social Media  | 2.0 h   | 12.0 h   |
-| **Total**     | 24 h    | 24 h     |
-
-This processed model lets the interactive story work without loading
-raw survey CSVs at runtime.
-
-The **Platform Impact Stargraph** (added later) is different: it loads
-**real aggregated values** computed from
-`data/raw/Students Social Media Addiction.csv` via the preprocessing
-script. See the "Platform Impact Stargraph" section above for details.
-
-## Installation
-
-No build step or package install is required.
-
-1. Clone or download this repository.
-2. Make sure you have a modern browser (Chrome, Firefox, Safari, or
-   Edge). D3.js v7 is loaded from a CDN, so an internet connection is
-   needed the first time the page loads.
-
-```bash
-git clone <your-repo-url>
-cd ECS-163-Final-Code
-```
-
-## Execution / Demo
-
-You can run the project two ways.
-
-**Option A — open the HTML file directly:**
-
-Double-click `index.html`, or:
-
-```bash
-open index.html   # macOS
-```
-
-**Option B — serve it locally (recommended):**
+### Step 2 — Run the site
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000` in your browser.
+Or right-click index.html and open live server
 
-## Interactions to Try
+Open `http://localhost:8000` in your browser.
 
-- Drag the **Addiction Score** slider from 0 to 10 and watch the
-  donut chart re-segment with a smooth transition.
-- Notice how the **Social Media** slice grows and shifts toward red as
-  the score increases.
-- Watch the **bar chart** update in sync so you can read exact hours.
-- Read the **dynamic narrative** under the chart — the text changes
-  with low, medium, and high addiction levels.
+> Opening `index.html` directly won't work in most browsers because
+> `d3.csv()` gets blocked by CORS when served from `file://`. Use the
+> local server instead.
+
+## Interactions
+
+- **Bubble chart** — hover any bubble to see the tooltip with mental
+  health score, sleep disruption, daily usage, and interaction score.
+- **Radar chart** — click the platform pills to toggle stars on and off.
+  Each platform shows a detail card with raw averages on the right.
+- **Slider** — drag from 0 to 10 to animate the clock, bar chart, and
+  quality panel all at once.
+- **Quality bars** — both normalized to the actual data range so the
+  full depletion is visible as you drag up.
 
 ## Project Structure
 
 ```
-ECS-163-Final-Code/
-├── index.html      # page layout, story sections, slider, stargraph section
-├── style.css       # styling (clock + bar + radar/stargraph)
-├── script.js       # D3.js clock + bar chart + narrative + radar stargraph
+team20code/
+├── index.html                               # page layout and story sections
+├── style.css                                # all styling
+├── script.js                                # all D3 logic
 ├── scripts/
-│   └── process_platform_stargraph.py   # builds the stargraph JSON
+│   └── process_platform_stargraph.py        # builds the radar JSON
 ├── data/
 │   ├── raw/
-│   │   └── Students Social Media Addiction.csv   # raw survey dataset
+│   │   ├── social_media_user_behavior.csv       # Dataset 1
+│   │   ├── social_media_productivity_6000.csv   # Dataset 2
+│   │   └── Students Social Media Addiction.csv  # Dataset 3
 │   └── processed/
-│       └── platform_stargraph.json     # per-platform aggregates for D3
+│       └── platform_stargraph.json              # generated by script above
 └── README.md
 ```
 
 ## Known Limitations
 
-- The hours-per-activity model is a **simplified linear model**, not a
-  statistical fit. It is intended as a thinking tool for the proposal,
-  not a population claim.
-- The 24-hour clock uses the simplified model above. The **Platform
-  Impact Stargraph** does use the real survey dataset (see its section
-  for that chart's specific limitations and honesty notes).
-- Only one persona is modeled (an "average" day). Demographic
-  breakdowns (age, region, platform mix) are out of scope for this
-  MVP.
-- D3.js is loaded from a CDN, so the very first page load requires an
-  internet connection.
+- The clock uses group means and linear interpolation — it's a
+  storytelling tool, not a statistical model.
+- The bubble chart doesn't show a strong visual gradient across sleep
+  disruption groups because the correlations in Dataset 1 are near zero.
+  This is noted in the narrative text on the page.
+- Some radar chart platforms have small sample sizes (e.g. YouTube n=10).
+  The chart shows `n` per platform and flags anything under 30.
+- D3.js loads from a CDN so the first load needs internet.
 
 ## Built With
 
-- [D3.js v7](https://d3js.org/) for the interactive visualizations.
-- Plain HTML, CSS, and JavaScript — no framework or build tools.
+- [D3.js v7](https://d3js.org/)
+- Plain HTML, CSS, and JavaScript — no framework or build tools
+- Python 3 standard library — preprocessing script only
